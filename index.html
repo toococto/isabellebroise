@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Isabelle Broise — Artiste peintre, Grenoble</title>
+<meta name="description" content="Isabelle Broise, artiste peintre autodidacte à Grenoble. Entre abstrait et figuratif, ici et là-bas. Découvrez ses collections, son parcours et ses expositions.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#0a0a09;
+    --bg-panel:#121110;
+    --bg-panel-2:#161513;
+    --gold:#c6a05f;
+    --gold-bright:#e7cd93;
+    --grey-light:#d9d5cc;
+    --grey-muted:#8b8579;
+    --line:rgba(198,160,95,0.22);
+    --serif: "Fraunces", Georgia, serif;
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--bg);
+    color:var(--grey-light);
+    font-family:var(--sans);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  a{color:inherit;text-decoration:none;}
+
+  img{max-width:100%;display:block;}
+
+  ::selection{background:var(--gold);color:#0a0a09;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  .wrap{max-width:1240px;margin:0 auto;padding:0 32px;}
+
+  /* ---------- Focus ---------- */
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--gold-bright);
+    outline-offset:3px;
+  }
+
+  /* ---------- Nav ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:22px 32px;
+    background:linear-gradient(to bottom, rgba(10,10,9,0.92), rgba(10,10,9,0));
+    transition:background 0.4s ease, padding 0.4s ease, border-color .4s ease;
+    border-bottom:1px solid transparent;
+  }
+  header.scrolled{
+    background:rgba(10,10,9,0.88);
+    backdrop-filter:blur(10px);
+    padding:14px 32px;
+    border-bottom:1px solid var(--line);
+  }
+  .logo{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:1.15rem;
+    letter-spacing:0.12em;
+    color:var(--grey-light);
+    white-space:nowrap;
+  }
+  .logo span{color:var(--gold);}
+
+  nav.primary{display:flex;gap:34px;align-items:center;}
+  nav.primary a{
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--grey-muted);
+    position:relative;
+    padding:4px 0;
+    transition:color .3s ease;
+  }
+  nav.primary a:hover, nav.primary a:focus-visible{color:var(--gold-bright);}
+  nav.primary a::after{
+    content:"";position:absolute;left:0;bottom:-2px;width:0;height:1px;
+    background:var(--gold);transition:width .35s ease;
+  }
+  nav.primary a:hover::after{width:100%;}
+
+  .nav-toggle{display:none;background:none;border:1px solid var(--line);color:var(--gold);width:42px;height:42px;font-size:1.1rem;cursor:pointer;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    min-height:100svh;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    padding:0 0 90px;
+    overflow:hidden;
+  }
+  .hero-bg{
+    position:absolute;inset:0;
+    background-image:url('https://www.isabellebroise.com/uploads/9/8/8/7/98870940/1precipice-acrylique-technique-mixte_orig.jpg');
+    background-size:cover;background-position:center 30%;
+    filter:saturate(0.85) brightness(0.55);
+    transform:scale(1.06);
+    animation:hero-in 2.2s ease-out both;
+  }
+  @keyframes hero-in{from{opacity:0;transform:scale(1.14);} to{opacity:1;transform:scale(1.06);}}
+  .hero-bg::after{
+    content:"";position:absolute;inset:0;
+    background:
+      linear-gradient(180deg, rgba(10,10,9,0.55) 0%, rgba(10,10,9,0.35) 30%, rgba(10,10,9,0.88) 82%, #0a0a09 100%),
+      linear-gradient(90deg, rgba(10,10,9,0.75) 0%, rgba(10,10,9,0.1) 45%, rgba(10,10,9,0.1) 60%, rgba(10,10,9,0.8) 100%);
+  }
+
+  .hero-content{position:relative;z-index:2;}
+  .eyebrow{
+    font-size:0.75rem;letter-spacing:0.32em;text-transform:uppercase;
+    color:var(--gold);margin-bottom:22px;
+    opacity:0;animation:rise 1s ease 0.3s forwards;
+  }
+  .hero h1{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:clamp(3.2rem, 10vw, 8rem);
+    line-height:0.94;
+    letter-spacing:-0.01em;
+    color:var(--grey-light);
+    opacity:0;animation:rise 1s ease 0.5s forwards;
+  }
+  .hero h1 em{
+    font-style:italic;font-weight:400;color:var(--gold-bright);
+    display:block;
+  }
+  .hero-tagline{
+    margin-top:26px;max-width:520px;
+    font-size:1.05rem;color:var(--grey-muted);font-weight:300;
+    opacity:0;animation:rise 1s ease 0.7s forwards;
+  }
+  .hero-tagline strong{color:var(--grey-light);font-weight:500;}
+  @keyframes rise{from{opacity:0;transform:translateY(18px);} to{opacity:1;transform:translateY(0);}}
+
+  .scroll-cue{
+    position:absolute;right:32px;bottom:36px;z-index:2;
+    display:flex;align-items:center;gap:10px;
+    font-size:0.68rem;letter-spacing:0.22em;text-transform:uppercase;
+    color:var(--grey-muted);
+    opacity:0;animation:rise 1s ease 1s forwards;
+  }
+  .scroll-cue .line{width:1px;height:46px;background:linear-gradient(var(--gold), transparent);animation:cue-pulse 2.4s ease-in-out infinite;}
+  @keyframes cue-pulse{0%,100%{opacity:.4;}50%{opacity:1;}}
+
+  /* ---------- Marquee ---------- */
+  .marquee{
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    background:var(--bg-panel);
+    overflow:hidden;white-space:nowrap;
+    padding:16px 0;
+  }
+  .marquee-track{display:inline-flex;animation:scroll-marquee 38s linear infinite;}
+  .marquee-track span{
+    font-family:var(--serif);font-style:italic;font-weight:400;
+    font-size:1.3rem;color:var(--grey-muted);padding:0 28px;
+    display:inline-flex;align-items:center;gap:28px;
+  }
+  .marquee-track span::after{content:"—";color:var(--gold);font-style:normal;}
+  @keyframes scroll-marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+  /* ---------- Section headings ---------- */
+  .section{padding:130px 0;}
+  .section-alt{background:var(--bg-panel);}
+  .kicker{
+    font-size:0.72rem;letter-spacing:0.28em;text-transform:uppercase;
+    color:var(--gold);margin-bottom:18px;display:block;
+  }
+  .section h2{
+    font-family:var(--serif);font-weight:600;font-size:clamp(2rem,4.2vw,3.4rem);
+    color:var(--grey-light);line-height:1.08;letter-spacing:-0.01em;
+  }
+  .section h2 em{color:var(--gold-bright);font-style:italic;font-weight:400;}
+
+  /* ---------- Portrait ---------- */
+  .portrait{display:grid;grid-template-columns:0.85fr 1.15fr;gap:80px;align-items:start;}
+  .portrait-media{position:sticky;top:120px;}
+  .portrait-frame{
+    position:relative;border:1px solid var(--line);padding:14px;
+  }
+  .portrait-frame img{width:100%;filter:grayscale(0.15) contrast(1.05);}
+  .portrait-frame .corner{position:absolute;width:22px;height:22px;border:1.5px solid var(--gold);}
+  .portrait-frame .corner.tl{top:-1px;left:-1px;border-right:none;border-bottom:none;}
+  .portrait-frame .corner.br{bottom:-1px;right:-1px;border-left:none;border-top:none;}
+  .portrait-caption{margin-top:18px;font-size:0.75rem;letter-spacing:0.08em;color:var(--grey-muted);text-transform:uppercase;}
+
+  .portrait-text p{margin-top:22px;font-size:1.02rem;color:var(--grey-light);font-weight:300;max-width:62ch;}
+  .portrait-text p:first-of-type{margin-top:34px;}
+  blockquote{
+    font-family:var(--serif);font-style:italic;font-weight:400;
+    font-size:1.6rem;color:var(--gold-bright);line-height:1.4;
+    margin:42px 0;padding-left:28px;border-left:2px solid var(--gold);
+  }
+
+  .stat-row{display:flex;gap:56px;margin-top:56px;flex-wrap:wrap;}
+  .stat b{
+    display:block;font-family:var(--serif);font-size:2.4rem;color:var(--gold);font-weight:600;
+  }
+  .stat span{font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--grey-muted);}
+
+  /* ---------- Gallery ---------- */
+  .gallery-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:24px;margin-bottom:56px;}
+
+  .filters{display:flex;gap:10px;flex-wrap:wrap;}
+  .filter-btn{
+    font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;
+    color:var(--grey-muted);border:1px solid var(--line);
+    background:transparent;padding:10px 18px;cursor:pointer;
+    transition:all .3s ease;
+  }
+  .filter-btn:hover{color:var(--gold-bright);border-color:var(--gold);}
+  .filter-btn.active{color:#0a0a09;background:var(--gold);border-color:var(--gold);}
+
+  .grid{
+    display:grid;grid-template-columns:repeat(3, 1fr);gap:2px;
+    background:var(--line);
+  }
+  .piece{
+    position:relative;background:var(--bg);overflow:hidden;cursor:pointer;
+    aspect-ratio:4/5;
+  }
+  .piece img{
+    width:100%;height:100%;object-fit:cover;
+    transform:scale(1.02);
+    filter:saturate(0.92) brightness(0.92);
+    transition:transform .7s cubic-bezier(.2,.7,.2,1), filter .5s ease;
+  }
+  .piece:hover img{transform:scale(1.1);filter:saturate(1) brightness(1);}
+  .piece .meta{
+    position:absolute;left:0;right:0;bottom:0;padding:22px;
+    background:linear-gradient(to top, rgba(10,10,9,0.92), transparent);
+    transform:translateY(12px);opacity:0;transition:all .4s ease;
+  }
+  .piece:hover .meta{transform:translateY(0);opacity:1;}
+  .piece .meta .title{font-family:var(--serif);font-size:1.05rem;color:var(--gold-bright);letter-spacing:0.02em;}
+  .piece .meta .tech{font-size:0.7rem;color:var(--grey-muted);text-transform:uppercase;letter-spacing:0.08em;margin-top:4px;}
+  .piece.hidden{display:none;}
+
+  .gallery-note{margin-top:34px;font-size:0.85rem;color:var(--grey-muted);text-align:center;}
+
+  /* ---------- Lightbox ---------- */
+  .lightbox{
+    position:fixed;inset:0;z-index:200;background:rgba(8,8,7,0.96);
+    display:flex;align-items:center;justify-content:center;padding:40px;
+    opacity:0;pointer-events:none;transition:opacity .35s ease;
+  }
+  .lightbox.open{opacity:1;pointer-events:auto;}
+  .lightbox-inner{max-width:1000px;width:100%;text-align:center;}
+  .lightbox img{max-height:78svh;margin:0 auto;border:1px solid var(--line);}
+  .lightbox .title{font-family:var(--serif);font-size:1.3rem;color:var(--gold-bright);margin-top:22px;}
+  .lightbox .tech{font-size:0.78rem;color:var(--grey-muted);text-transform:uppercase;letter-spacing:0.08em;margin-top:6px;}
+  .lightbox-close{
+    position:absolute;top:28px;right:32px;background:none;border:1px solid var(--line);
+    color:var(--grey-light);width:44px;height:44px;font-size:1.1rem;cursor:pointer;
+  }
+  .lightbox-close:hover{border-color:var(--gold);color:var(--gold-bright);}
+
+  /* ---------- Expositions ---------- */
+  .timeline{margin-top:60px;border-top:1px solid var(--line);}
+  .tl-row{
+    display:grid;grid-template-columns:120px 1fr;gap:32px;
+    padding:26px 0;border-bottom:1px solid var(--line);
+    transition:background .3s ease;
+  }
+  .tl-row:hover{background:rgba(198,160,95,0.05);}
+  .tl-year{font-family:var(--serif);font-size:1.4rem;color:var(--gold);font-weight:600;}
+  .tl-event b{color:var(--grey-light);font-weight:500;font-size:1.02rem;}
+  .tl-event span{display:block;color:var(--grey-muted);font-size:0.88rem;margin-top:4px;}
+
+  /* ---------- Contact ---------- */
+  .contact-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:80px;align-items:end;}
+  .contact-links{margin-top:44px;display:flex;flex-direction:column;gap:20px;}
+  .contact-link{
+    display:flex;align-items:baseline;gap:16px;
+    font-family:var(--serif);font-size:1.7rem;color:var(--grey-light);
+    border-bottom:1px solid var(--line);padding-bottom:14px;
+    transition:color .3s ease, border-color .3s ease;
+  }
+  .contact-link:hover{color:var(--gold-bright);border-color:var(--gold);}
+  .contact-link small{
+    font-family:var(--sans);font-size:0.68rem;letter-spacing:0.14em;
+    text-transform:uppercase;color:var(--grey-muted);
+  }
+  .contact-side{
+    border:1px solid var(--line);padding:36px;background:var(--bg-panel-2);
+  }
+  .contact-side p{font-size:0.95rem;color:var(--grey-muted);font-weight:300;}
+  .contact-side .loc{
+    margin-top:20px;font-family:var(--serif);font-style:italic;font-size:1.3rem;color:var(--gold-bright);
+  }
+
+  /* ---------- Footer ---------- */
+  footer{
+    border-top:1px solid var(--line);padding:44px 0;
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;
+  }
+  footer .f-logo{font-family:var(--serif);color:var(--grey-muted);font-size:0.9rem;letter-spacing:0.06em;}
+  footer .f-logo span{color:var(--gold);}
+  footer nav{display:flex;gap:24px;flex-wrap:wrap;}
+  footer nav a{font-size:0.7rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--grey-muted);}
+  footer nav a:hover{color:var(--gold-bright);}
+  footer .f-legal{font-size:0.72rem;color:var(--grey-muted);opacity:0.7;width:100%;padding-top:22px;border-top:1px solid var(--line);}
+
+  /* ---------- Reveal on scroll ---------- */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease, transform .8s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 980px){
+    .portrait, .contact-grid{grid-template-columns:1fr;gap:48px;}
+    .portrait-media{position:static;}
+    .grid{grid-template-columns:repeat(2,1fr);}
+  }
+
+  @media (max-width: 720px){
+    .wrap{padding:0 20px;}
+    nav.primary{
+      position:fixed;top:0;right:0;height:100svh;width:78%;max-width:320px;
+      background:rgba(10,10,9,0.98);backdrop-filter:blur(14px);
+      flex-direction:column;justify-content:center;align-items:flex-start;
+      gap:26px;padding:0 40px;
+      transform:translateX(100%);transition:transform .4s ease;
+      border-left:1px solid var(--line);
+    }
+    nav.primary.open{transform:translateX(0);}
+    nav.primary a{font-size:0.95rem;}
+    .nav-toggle{display:block;}
+    .section{padding:90px 0;}
+    .grid{grid-template-columns:repeat(2,1fr);}
+    .stat-row{gap:34px;}
+    footer{flex-direction:column;align-items:flex-start;}
+  }
+
+  @media (max-width: 480px){
+    .grid{grid-template-columns:1fr 1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="logo">ISABELLE <span>BROISE</span></div>
+  <nav class="primary" id="primaryNav">
+    <a href="#accueil">Accueil</a>
+    <a href="#portrait">Portrait</a>
+    <a href="#galerie">Galerie</a>
+    <a href="#expositions">Expositions</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="accueil">
+  <div class="hero-bg" role="img" aria-label="Toile abstraite d'Isabelle Broise, technique mixte"></div>
+  <div class="wrap hero-content">
+    <p class="eyebrow">Artiste peintre — Grenoble, Isère</p>
+    <h1>Isabelle<em>Broise</em></h1>
+    <p class="hero-tagline">Passionnée d'art graphique depuis toujours, elle navigue entre <strong>abstrait et figuratif</strong>, entre « ici &amp; là-bas ».</p>
+  </div>
+  <div class="scroll-cue"><span class="line"></span> Défiler</div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>80×80</span><span>100×100</span><span>Street Art</span><span>Voyages</span><span>People</span><span>Interiors</span><span>Tryptique</span><span>Les cœurs d'Isa</span><span>Petits formats</span>
+    <span>80×80</span><span>100×100</span><span>Street Art</span><span>Voyages</span><span>People</span><span>Interiors</span><span>Tryptique</span><span>Les cœurs d'Isa</span><span>Petits formats</span>
+  </div>
+</div>
+
+<!-- ===================== PORTRAIT ===================== -->
+<section class="section" id="portrait">
+  <div class="wrap portrait">
+    <div class="portrait-media reveal">
+      <div class="portrait-frame">
+        <span class="corner tl"></span><span class="corner br"></span>
+        <img src="https://www.isabellebroise.com/uploads/9/8/8/7/98870940/published/19534264-1417889928325549-8668767299378872320-a.jpg" alt="Portrait d'Isabelle Broise dans son atelier" loading="lazy">
+      </div>
+      <p class="portrait-caption">Isabelle Broise, dans son atelier</p>
+    </div>
+
+    <div class="portrait-text">
+      <span class="kicker">Portrait</span>
+      <h2>« Ici et <em>là-bas</em> »</h2>
+
+      <p>Née en 1966 à Annecy, Isabelle Broise est une peintre autodidacte, passionnée par le dessin et les arts graphiques dès sa prime enfance. De sa carrière sportive de patineuse de vitesse à haut niveau, elle a gardé la rage de vaincre et la soif de surpasser ses limites. De sa carrière professionnelle dans le monde médico-commercial, elle a acquis la rigueur, la ténacité et le goût du détail.</p>
+
+      <p>Après une épreuve personnelle douloureuse, elle s'est réfugiée un jour de 2007 dans un atelier de peinture — et c'est ainsi que les pinceaux, les tubes de couleurs et les toiles ont joué un rôle salutaire dans sa vie. Acrylique, huile, collage et techniques mixtes deviennent ses passions.</p>
+
+      <blockquote>« La peinture est pour moi un outil qui me permet de m'échapper de mon quotidien, de jeter sur la toile mes émotions. Je déchire, je colle, je façonne, je mélange des textures et des couleurs pour révéler mes sentiments les plus enfouis. »</blockquote>
+
+      <p>Dans ses toiles aux formats généreux, elle exprime sa spontanéité naturelle en pratiquant son art de façon instinctive. Son travail, entre abstrait et figuratif, autorise d'infinies interprétations selon le vécu de chacun — un dialogue silencieux, propice à la rêverie et au réconfort.</p>
+
+      <div class="stat-row">
+        <div class="stat"><b>2007</b><span>Premiers pas en atelier</span></div>
+        <div class="stat"><b>9</b><span>Collections</span></div>
+        <div class="stat"><b>11+</b><span>Expositions</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== GALERIE ===================== -->
+<section class="section section-alt" id="galerie">
+  <div class="wrap">
+    <div class="gallery-head reveal">
+      <div>
+        <span class="kicker">Galerie</span>
+        <h2>Les <em>collections</em></h2>
+      </div>
+      <div class="filters" id="filters">
+        <button class="filter-btn active" data-filter="all">Tout</button>
+        <button class="filter-btn" data-filter="80x80">80×80</button>
+        <button class="filter-btn" data-filter="voyages">Voyages</button>
+        <button class="filter-btn" data-filter="street">Street Art</button>
+        <button class="filter-btn" data-filter="people">People</button>
+        <button class="filter-btn" data-filter="interiors">Interiors</button>
+      </div>
+    </div>
+
+    <div class="grid reveal" id="grid">
+      <!-- 80x80 -->
+      <div class="piece" data-cat="80x80" data-img="https://www.isabellebroise.com/uploads/9/8/8/7/98870940/img-2757_orig.jpg" data-title="Berry Juice" data-tech="Acrylique, technique mixte — 80×80">
+        <img src="https://www.isabellebroise.com/uploads/9/8/8/7/98870940/img-2757_orig.jpg" alt="Berry Juice, acrylique technique mixte" loading="lazy">
+        <div class="meta"><div class="title">Berry Juice</div><div class="tech">Acrylique, technique mixte</div></div>
+      </div>
+      <div class="piece" data-cat="80x80" data-img="https://www.isabellebroise.com/uploads/9/8/8/7/98870940/1red-bar-acrylique-technique-mixte_2.jpg" data-title="Red Bar" data-tech="Acrylique, technique mixte — 80×80">
+        <img src="https://www.isabellebroise.com/uploads/9/8/8/7/98870940/1red-bar-acrylique-technique-mixte_2.jpg" alt="Red Bar, acrylique technique mixte" loading="lazy">
+        <div class="meta"><div class="title">Red Bar</div><div class="tech">Acrylique, technique mixte</div></div>
+      </div>
+      <div class="piece" data-cat="80x80" data-img="https://www.isabellebroise.com/uploads/9/8/8/7/98870940/1milano-acrylique-technique-mixte_orig.jpg" data-title="Milano" data-tech="Acrylique, technique mixte — 80×80">
+        <img src="https://www.isabellebroise.com/uploads/9/8/8/7/98870940/1milano-acrylique-technique-mixte_orig.jpg" alt="Milano, acrylique technique mixte" loading="lazy">
+        <div class="meta"><div class="title">Milano</div><div class="tech">Acrylique, technique mixte</div></div>
+      </div>
+      <div class="piece" data-cat="80x80" data-img="https://www.isabellebroise.com/uploads/9/8/8/7/98870940/1symphonie-huile-technique-mixte_orig.jpg" data-title="Symphonie" data-tech="Huile, technique mixte — 80×80">
+        <img src="https://www.isabellebroise.com/uploads/9/8/8/7/98870940/1symphonie-huile-technique-mixte_orig.jpg" alt="Symphonie, huile technique mixte" loading="lazy">
+        <div class="meta"><div class="title">Symphonie</div><div class="tech">Huile, technique mixte</div></div>
+      </div>
+      <div class="piece" data-cat="80x80" data-img="https://www.isabellebroise.com/uploads/9/8/8/7/98870940/1far-west-acrylique_orig.jpg" data-title="Far West" data-tech="Acrylique — 80×80">
+        <img src="https://www.isabellebroise.com/uploads/9/8/8/7/98870940/1far-west-acrylique_orig.jpg" alt="Far West, acrylique" loading="lazy">
+        <div class="meta"><div class="title">Far West</div><div class="tech">Acrylique</div></div>
+      </div>
+      <div class="piece" data-cat="80x80" data-img="https://www.isabellebroise.com/uploads/9/8/8/7/98870940/1precipice-acrylique-technique-mixte_orig.jpg" data-title="Précipice" data-tech="Acrylique, technique mixte — 80×80">
+        <img src="https://www.isabellebroise.com/uploads/9/8/8/7/98870940/1precipice-acrylique-technique-mixte_orig.jpg" alt="Précipice, acrylique technique mixte" loading="lazy">
+        <div class="meta"><div class="title">Précipice</div><div class="tech">Acrylique, technique mixte</div></div>
+      </div>
+      <div class="piece" data-cat="80x80" data-img="https://www.isabellebroise.com/uploads/9/8/8/7/98870940/1un-tango-d-amour-acrylique-technique-mixte_orig.jpg" data-title="Un Tango d'Amour" data-tech="Acrylique, technique mixte — 80×80">
+        <img src="https://www.isabellebroise.com/uploads/9/8/8/7/98870940/1un-tango-d-amour-acrylique-technique-mixte_orig.jpg" alt="Un Tango d'Amour, acrylique technique mixte" loading="lazy">
+        <div class="meta"><div class="title">Un Tango d'Amour</div><div class="tech">Acrylique, technique mixte</div></div>
+      </div>
+      <div class="piece" data-cat="80x80" data-img="https://www.isabellebroise.com/uploads/9/8/8/7/98870940/1dark-snow-acrylique-technique-mixte_orig.jpg" data-title="Dark Snow" data-tech="Acrylique, technique mixte — 80×80">
+        <img src="https://www.isabellebroise.com/uploads/9/8/8/7/98870940/1dark-snow-acrylique-technique-mixte_orig.jpg" alt="Dark Snow, acrylique technique mixte" loading="lazy">
+        <div class="meta"><div class="title">Dark Snow</div><div class="tech">Acrylique, technique mixte</div></div>
+      </div>
+      <div class="piece" data-cat="80x80" data-img="https://www.isabellebroise.com/uploads/9/8/8/7/98870940/look-at-me_orig.jpg" data-title="Look at Me" data-tech="Acrylique, technique mixte — 80×80">
+        <img src="https://www.isabellebroise.com/uploads/9/8/8/7/98870940/look-at-me_orig.jpg" alt="Look at Me, acrylique technique mixte" loading="lazy">
+        <div class="meta"><div class="title">Look at Me</div><div class="tech">Acrylique, technique mixte</div></div>
+      </div>
+
+      <!-- Voyages -->
+      <div class="piece" data-cat="voyages" data-img="https://www.isabellebroise.com/uploads/9/8/8/7/98870940/africa-huile-technique-mixte-90x130.jpg" data-title="Africa" data-tech="Huile, technique mixte — 90×130">
+        <img src="https://www.isabellebroise.com/uploads/9/8/8/7/98870940/africa-huile-technique-mixte-90x130.jpg" alt="Africa, huile technique mixte" loading="lazy">
+        <div class="meta"><div class="title">Africa</div><div class="tech">Huile, technique mixte</div></div>
+      </div>
+      <div class="piece" data-cat="voyages" data-img="https://www.isabellebroise.com/uploads/9/8/8/7/98870940/crash-world-acrylique-80x120_8_orig.jpg" data-title="Crash World" data-tech="Acrylique — 80×120">
+        <img src="https://www.isabellebroise.com/uploads/9/8/8/7/98870940/crash-world-acrylique-80x120_8_orig.jpg" alt="Crash World, acrylique" loading="lazy">
+        <div class="meta"><div class="title">Crash World</div><div class="tech">Acrylique</div></div>
+      </div>
+      <div class="piece" data-cat="voyages" data-img="https://www.isabellebroise.com/uploads/9/8/8/7/98870940/blues-acrylique-technique-mixte-73x100_orig.jpg" data-title="Blues" data-tech="Acrylique, technique mixte — 73×100">
+        <img src="https://www.isabellebroise.com/uploads/9/8/8/7/98870940/blues-acrylique-technique-mixte-73x100_orig.jpg" alt="Blues, acrylique technique mixte" loading="lazy">
+        <div class="meta"><div class="title">Blues</div><div class="tech">Acrylique, technique mixte</div></div>
+      </div>
+      <div class="piece" data-cat="voyages" data-img="https://www.isabellebroise.com/uploads/9/8/8/7/98870940/see-me_orig.jpg" data-title="See Me" data-tech="Technique mixte">
+        <img src="https://www.isabellebroise.com/uploads/9/8/8/7/98870940/see-me_orig.jpg" alt="See Me" loading="lazy">
+        <div class="meta"><div class="title">See Me</div><div class="tech">Technique mixte</div></div>
+      </div>
+      <div class="piece" data-cat="voyages" data-img="https://www.isabellebroise.com/uploads/9/8/8/7/98870940/ibroise-23564-bd_orig.jpg" data-title="Zaye" data-tech="Huile, technique mixte — 50×50">
+        <img src="https://www.isabellebroise.com/uploads/9/8/8/7/98870940/ibroise-23564-bd_orig.jpg" alt="Zaye, huile technique mixte" loading="lazy">
+        <div class="meta"><div class="title">Zaye</div><div class="tech">Huile, technique mixte</div></div>
+      </div>
+
+      <!-- Street art -->
+      <div class="piece" data-cat="street" data-img="https://www.isabellebroise.com/uploads/9/8/8/7/98870940/img-2176_orig.jpg" data-title="JJ 2020" data-tech="Acrylique sur médium — 120×160">
+        <img src="https://www.isabellebroise.com/uploads/9/8/8/7/98870940/img-2176_orig.jpg" alt="JJ 2020, acrylique sur médium" loading="lazy">
+        <div class="meta"><div class="title">JJ 2020</div><div class="tech">Acrylique sur médium</div></div>
+      </div>
+      <div class="piece" data-cat="street" data-img="https://www.isabellebroise.com/uploads/9/8/8/7/98870940/img-2918_1.jpg" data-title="GO 301" data-tech="Acrylique sur médium — 60×60">
+        <img src="https://www.isabellebroise.com/uploads/9/8/8/7/98870940/img-2918_1.jpg" alt="GO 301, acrylique sur médium" loading="lazy">
+        <div class="meta"><div class="title">GO 301</div><div class="tech">Acrylique sur médium</div></div>
+      </div>
+      <div class="piece" data-cat="street" data-img="https://www.isabellebroise.com/uploads/9/8/8/7/98870940/img-2920_orig.jpg" data-title="GO 101" data-tech="Acrylique sur médium — 60×60">
+        <img src="https://www.isabellebroise.com/uploads/9/8/8/7/98870940/img-2920_orig.jpg" alt="GO 101, acrylique sur médium" loading="lazy">
+        <div class="meta"><div class="title">GO 101</div><div class="tech">Acrylique sur médium</div></div>
+      </div>
+
+      <!-- People -->
+      <div class="piece" data-cat="people" data-img="https://www.isabellebroise.com/uploads/9/8/8/7/98870940/1amirican-dream-acrylique-technique-mixte-80x100_orig.jpg" data-title="Amirican Dream" data-tech="Acrylique, technique mixte — 80×100">
+        <img src="https://www.isabellebroise.com/uploads/9/8/8/7/98870940/1amirican-dream-acrylique-technique-mixte-80x100_orig.jpg" alt="Amirican Dream, acrylique technique mixte" loading="lazy">
+        <div class="meta"><div class="title">Amirican Dream</div><div class="tech">Acrylique, technique mixte</div></div>
+      </div>
+      <div class="piece" data-cat="people" data-img="https://www.isabellebroise.com/uploads/9/8/8/7/98870940/1victory-acrylique-technique-mixte-73x100_1_orig.jpg" data-title="Victory" data-tech="Acrylique, technique mixte — 73×100">
+        <img src="https://www.isabellebroise.com/uploads/9/8/8/7/98870940/1victory-acrylique-technique-mixte-73x100_1_orig.jpg" alt="Victory, acrylique technique mixte" loading="lazy">
+        <div class="meta"><div class="title">Victory</div><div class="tech">Acrylique, technique mixte</div></div>
+      </div>
+      <div class="piece" data-cat="people" data-img="https://www.isabellebroise.com/uploads/9/8/8/7/98870940/1charming-acrylique-technique-mixte-100x100_1_orig.jpg" data-title="Charming" data-tech="Acrylique, technique mixte — 100×100">
+        <img src="https://www.isabellebroise.com/uploads/9/8/8/7/98870940/1charming-acrylique-technique-mixte-100x100_1_orig.jpg" alt="Charming, acrylique technique mixte" loading="lazy">
+        <div class="meta"><div class="title">Charming</div><div class="tech">Acrylique, technique mixte</div></div>
+      </div>
+
+      <!-- Interiors -->
+      <div class="piece" data-cat="interiors" data-img="https://www.isabellebroise.com/uploads/9/8/8/7/98870940/1breakfast-acrylique-technique-mixte_orig.jpg" data-title="Breakfast" data-tech="Acrylique, technique mixte">
+        <img src="https://www.isabellebroise.com/uploads/9/8/8/7/98870940/1breakfast-acrylique-technique-mixte_orig.jpg" alt="Breakfast, acrylique technique mixte" loading="lazy">
+        <div class="meta"><div class="title">Breakfast</div><div class="tech">Acrylique, technique mixte</div></div>
+      </div>
+      <div class="piece" data-cat="interiors" data-img="https://www.isabellebroise.com/uploads/9/8/8/7/98870940/1limoncello-acrylique-technique-mixte_orig.jpg" data-title="Limoncello" data-tech="Acrylique, technique mixte">
+        <img src="https://www.isabellebroise.com/uploads/9/8/8/7/98870940/1limoncello-acrylique-technique-mixte_orig.jpg" alt="Limoncello, acrylique technique mixte" loading="lazy">
+        <div class="meta"><div class="title">Limoncello</div><div class="tech">Acrylique, technique mixte</div></div>
+      </div>
+      <div class="piece" data-cat="interiors" data-img="https://www.isabellebroise.com/uploads/9/8/8/7/98870940/1red-loft-acrylique-technique-mixte-encadrement-zync_orig.jpg" data-title="Red Loft" data-tech="Acrylique, technique mixte">
+        <img src="https://www.isabellebroise.com/uploads/9/8/8/7/98870940/1red-loft-acrylique-technique-mixte-encadrement-zync_orig.jpg" alt="Red Loft, acrylique technique mixte" loading="lazy">
+        <div class="meta"><div class="title">Red Loft</div><div class="tech">Acrylique, technique mixte</div></div>
+      </div>
+    </div>
+
+    <p class="gallery-note">Retrouvez l'intégralité des collections — 100×100, Tryptique, Les cœurs d'Isa, Petits formats — sur simple demande.</p>
+  </div>
+</section>
+
+<!-- ===================== EXPOSITIONS ===================== -->
+<section class="section" id="expositions">
+  <div class="wrap">
+    <span class="kicker reveal">Parcours</span>
+    <h2 class="reveal">Expositions &amp; <em>salons</em></h2>
+
+    <div class="timeline reveal">
+      <div class="tl-row"><div class="tl-year">2018</div><div class="tl-event"><b>Galerie ABC Projets</b><span>Grenoble</span></div></div>
+      <div class="tl-row"><div class="tl-year">2017</div><div class="tl-event"><b>Mairie de Corenc</b><span>Corenc</span></div></div>
+      <div class="tl-row"><div class="tl-year">2017</div><div class="tl-event"><b>Galerie ABC Projets</b><span>Grenoble</span></div></div>
+      <div class="tl-row"><div class="tl-year">2016</div><div class="tl-event"><b>Parlement européen</b><span>Strasbourg</span></div></div>
+      <div class="tl-row"><div class="tl-year">2015</div><div class="tl-event"><b>Mairie de Megève</b><span>Megève</span></div></div>
+      <div class="tl-row"><div class="tl-year">2014</div><div class="tl-event"><b>Galerie Artwork</b><span>Pont-de-Beauvoisin</span></div></div>
+      <div class="tl-row"><div class="tl-year">2014</div><div class="tl-event"><b>Salon Arteastic</b><span>Grenoble</span></div></div>
+      <div class="tl-row"><div class="tl-year">2013</div><div class="tl-event"><b>6ᵉ Salon « Arts et découverte »</b><span>Gières</span></div></div>
+      <div class="tl-row"><div class="tl-year">2013</div><div class="tl-event"><b>5ᵉ Salon « Arts et découverte »</b><span>Saint-Ismier</span></div></div>
+      <div class="tl-row"><div class="tl-year">2012</div><div class="tl-event"><b>4ᵉ Salon « Arts et découverte »</b><span>Gières</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section class="section section-alt" id="contact">
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <span class="kicker">Contact</span>
+      <h2>Une toile en <em>tête</em> ?</h2>
+      <p style="margin-top:22px;color:var(--grey-muted);max-width:48ch;font-weight:300;">Pour toute demande — acquisition, exposition, commande sur mesure — Isabelle Broise se tient à votre disposition.</p>
+
+      <div class="contact-links">
+        <a class="contact-link" href="tel:0612862536"><small>Téléphone</small> 06 12 86 25 36</a>
+        <a class="contact-link" href="https://www.instagram.com/isabelle.broise/?hl=fr" target="_blank" rel="noopener"><small>Instagram</small> @isabelle.broise</a>
+      </div>
+    </div>
+
+    <div class="contact-side reveal">
+      <span class="kicker">Atelier</span>
+      <p>Isabelle Broise travaille et expose principalement dans la région grenobloise, entre Isère et Savoie.</p>
+      <p class="loc">Grenoble, Isère</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;width:100%;">
+    <div class="f-logo">ISABELLE <span>BROISE</span></div>
+    <nav>
+      <a href="#accueil">Accueil</a>
+      <a href="#galerie">Galerie</a>
+      <a href="#expositions">Expositions</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="f-legal">© 2026 Isabelle Broise — Tous droits réservés.</div>
+  </div>
+</footer>
+
+<!-- ===================== LIGHTBOX ===================== -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Fermer">✕</button>
+  <div class="lightbox-inner">
+    <img id="lightboxImg" src="" alt="">
+    <div class="title" id="lightboxTitle"></div>
+    <div class="tech" id="lightboxTech"></div>
+  </div>
+</div>
+
+<script>
+  // Header scroll state
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  }, { passive:true });
+
+  // Mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const primaryNav = document.getElementById('primaryNav');
+  navToggle.addEventListener('click', () => {
+    const open = primaryNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open);
+    navToggle.textContent = open ? '✕' : '☰';
+  });
+  primaryNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    primaryNav.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', false);
+    navToggle.textContent = '☰';
+  }));
+
+  // Gallery filters
+  const filters = document.querySelectorAll('.filter-btn');
+  const pieces = document.querySelectorAll('.piece');
+  filters.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filters.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      pieces.forEach(p => {
+        p.classList.toggle('hidden', f !== 'all' && p.dataset.cat !== f);
+      });
+    });
+  });
+
+  // Lightbox
+  const lightbox = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lightboxImg');
+  const lbTitle = document.getElementById('lightboxTitle');
+  const lbTech = document.getElementById('lightboxTech');
+  const lbClose = document.getElementById('lightboxClose');
+
+  pieces.forEach(p => {
+    p.addEventListener('click', () => {
+      lbImg.src = p.dataset.img;
+      lbImg.alt = p.dataset.title;
+      lbTitle.textContent = p.dataset.title;
+      lbTech.textContent = p.dataset.tech;
+      lightbox.classList.add('open');
+    });
+  });
+  function closeLightbox(){ lightbox.classList.remove('open'); }
+  lbClose.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+
+  // Reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting){
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
